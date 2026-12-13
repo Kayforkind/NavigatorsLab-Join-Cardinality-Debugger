@@ -1,0 +1,15 @@
+{
+  "appId": "T153",
+  "name": "Join Debugger",
+  "mode": "compare",
+  "expectedMinFindings": 1,
+  "input": {
+    "before": "order_id,customer_id,plan_label,status,amount,created_at\nORD-1001,CUST-101,\"Enterprise, Annual\",paid,420.00,2026-10-01\nORD-1002,CUST-101,\"Enterprise, Add-on\",paid,180.00,2026-10-02\nORD-1003,CUST-101,\"Enterprise, Overage\",pending,95.00,2026-10-03\nORD-1004,CUST-102,\"Growth, Annual\",paid,640.00,2026-10-03\nORD-1005,CUST-102,\"Growth, Seats\",paid,310.00,2026-10-04\nORD-1006,CUST-103,\"Starter, Monthly\",paid,150.00,2026-10-04\nORD-1007,\"CUST-104 \",\"Growth, Monthly\",paid,275.00,2026-10-05\nORD-1008,cust-105,\"Scale, Annual\",paid,510.00,2026-10-05\nORD-1009,00421,\"Enterprise, Legacy\",paid,890.00,2026-10-06\nORD-1010,00882,\"Starter, Legacy\",paid,125.00,2026-10-06\nORD-1011,,\"Starter, Trial\",pending,60.00,2026-10-07\nORD-1012,NULL,\"Growth, Retry\",failed,215.00,2026-10-07\nORD-1013,CUST-901,\"Growth, New\",paid,330.00,2026-10-08\nORD-1014,CUST-902,\"Enterprise, New\",paid,445.00,2026-10-08",
+    "after": "payment_id,customer_id,gateway,status,amount,created_at\nPAY-501,CUST-101,ach,settled,420.00,2026-10-01\nPAY-502,CUST-101,card,settled,180.00,2026-10-02\nPAY-503,CUST-101,card,partial,45.00,2026-10-03\nPAY-504,CUST-101,card,refunded,50.00,2026-10-03\nPAY-505,CUST-102,wire,settled,640.00,2026-10-03\nPAY-506,CUST-102,card,settled,310.00,2026-10-04\nPAY-507,CUST-102,card,fee_adj,12.00,2026-10-04\nPAY-508,CUST-103,card,settled,150.00,2026-10-04\nPAY-509,CUST-103,card,rebill,150.00,2026-10-05\nPAY-510,CUST-104,ach,settled,275.00,2026-10-05\nPAY-511,CUST-105,wire,settled,510.00,2026-10-05\nPAY-512,421,wire,settled,890.00,2026-10-06\nPAY-513,882,card,settled,125.00,2026-10-06\nPAY-514,N/A,manual,pending,88.00,2026-10-07\nPAY-515,CUST-999,ach,settled,770.00,2026-10-08",
+    "leftKey": "customer_id",
+    "rightKey": "customer_id",
+    "joinType": "LEFT",
+    "leftName": "orders.csv",
+    "rightName": "payments.csv"
+  }
+}

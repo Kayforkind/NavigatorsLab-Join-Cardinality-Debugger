@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="T153 Join & Cardinality Debugger — Air-gapped relational cartography studio for CSV, TSV, and JSONL joins: M:N fan-out multipliers, orphan drop rates, NULL/whitespace/leading-zero traps, and pre-join deduplication SQL.">
+  <title>T153 · Join &amp; Cardinality Debugger</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="https://navigatorslab.com/Join-Cardinality-Debugger" aria-label="Back to NavigatorsLab Catalog">
+          <span class="brand-mark" aria-hidden="true">NL</span>
+          <span class="brand-copy">
+            <strong>NavigatorsLab</strong>
+            <small>Relational Cartography Studio</small>
+          </span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="id-strip">
+          <span class="id-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>T153</span>
+          </span>
+          <span class="absorbed-chip" title="Absorbs T516 Fanout Finder, T525 Key Overlap, T530 Duplicate Key Radar, T531 Join Cardinality Preview">+4 Merged · T516,T525,T530,T531</span>
+          <span class="port-chip">PORT 5252</span>
+        </div>
+      </div>
+
+      <div class="topmeta">
+        <span class="airgap-pill" title="Enforced via CSP: default-src 'none'. Inspect DevTools Network (0 B sent) or disconnect Wi-Fi before dropping production CSV/JSONL tables.">
+          <span class="airgap-dot" aria-hidden="true"></span>
+          <span>CSP: default-src 'none' · 0 B Egress</span>
+        </span>
+        <div class="score-badge" aria-label="v2 Artifact Score 93 out of 100">
+          <span class="score-label">v2 SCORE</span>
+          <strong class="score-value">93</strong>
+          <small class="score-max">/100</small>
+        </div>
+        <a class="all-link" href="https://navigatorslab.com/Join-Cardinality-Debugger">NavigatorsLab ↗ <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 88 88" width="88" height="88" focusable="false">
+            <rect x="2" y="2" width="84" height="84" rx="14" fill="#0d1428" stroke="#263563" stroke-width="1.4"/>
+            <line x1="2" y1="22" x2="86" y2="22" stroke="#182447" stroke-width="0.7"/>
+            <line x1="2" y1="44" x2="86" y2="44" stroke="#182447" stroke-width="0.7"/>
+            <line x1="2" y1="66" x2="86" y2="66" stroke="#182447" stroke-width="0.7"/>
+            <line x1="44" y1="2" x2="44" y2="86" stroke="#182447" stroke-width="0.7"/>
+            <!-- Left relational table schematic -->
+            <rect x="8" y="16" width="22" height="56" rx="4" fill="#131e3d" stroke="#818cf8" stroke-width="1.5"/>
+            <rect x="8" y="16" width="22" height="10" rx="3" fill="#818cf8"/>
+            <line x1="12" y1="33" x2="26" y2="33" stroke="#94a3c8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="44" x2="26" y2="44" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="12" y1="53" x2="26" y2="53" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="12" y1="63" x2="22" y2="63" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <!-- Right relational table schematic -->
+            <rect x="58" y="16" width="22" height="56" rx="4" fill="#131e3d" stroke="#2dd4bf" stroke-width="1.5"/>
+            <rect x="58" y="16" width="22" height="10" rx="3" fill="#2dd4bf"/>
+            <line x1="62" y1="33" x2="76" y2="33" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+            <line x1="62" y1="43" x2="76" y2="43" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="62" y1="51" x2="76" y2="51" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="62" y1="59" x2="76" y2="59" stroke="#e879f9" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="62" y1="67" x2="72" y2="67" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/>
+            <!-- Clean 1:1 top join arc -->
+            <path d="M 30 33 C 38 33, 50 33, 58 33" fill="none" stroke="#2dd4bf" stroke-width="1.6"/>
+            <!-- Diverging M:N fan-out cardinality arcs -->
+            <path d="M 30 44 C 36 44, 40 48, 44 48 C 48 48, 52 43, 58 43" fill="none" stroke="#e879f9" stroke-width="1.7"/>
+            <path d="M 30 44 C 36 44, 40 48, 44 48 C 48 48, 52 51, 58 51" fill="none" stroke="#e879f9" stroke-width="1.7"/>
+            <path d="M 30 53 C 36 53, 40 48, 44 48 C 48 48, 52 59, 58 59" fill="none" stroke="#e879f9" stroke-width="1.7"/>
+            <path d="M 30 63 C 37 63, 40 67, 45 67" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+            <!-- Central M:N explosion node in magenta -->
+            <circle cx="44" cy="48" r="7.5" fill="#2a103b" stroke="#e879f9" stroke-width="1.8"/>
+            <line x1="41.2" y1="45.2" x2="46.8" y2="50.8" stroke="#f5d0fe" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="46.8" y1="45.2" x2="41.2" y2="50.8" stroke="#f5d0fe" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <p class="kicker">Data Wrangling <span aria-hidden="true">/</span> Wave 2 Elite #6 <span aria-hidden="true">/</span> T153 (+T516, T525, T530, T531)</p>
+          <h1>Join &amp; Cardinality Debugger</h1>
+          <p class="lede">Map exact SQL join cardinality (<code>1:1</code>, <code>1:N</code>, <code>N:1</code>, <code>M:N</code>) before your warehouse query silently drops orphans or double-counts revenue. Drop two local <code>.csv</code>, <code>.tsv</code>, or <code>.jsonl</code> tables to expose exploding duplicate keys, <code>NULL</code> sentinels, trailing whitespace, case drift, leading-zero coercion, and column shadowing with generated deduplication SQL.</p>
+          <div class="cap-bar" aria-label="Debugger capabilities">
+            <span class="cap-chip"><span class="cap-dot dot-magenta" aria-hidden="true"></span>T516/T531 M:N Fan-Out &amp; 4-Join Row Forecast</span>
+            <span class="cap-chip"><span class="cap-dot dot-gold" aria-hidden="true"></span>T530 Lookup Duplicate Key Radar</span>
+            <span class="cap-chip"><span class="cap-dot dot-indigo" aria-hidden="true"></span>T525 Jaccard Overlap &amp; Orphan Drop Audit</span>
+            <span class="cap-chip"><span class="cap-dot dot-mint" aria-hidden="true"></span>Whitespace, Case, Leading-Zero &amp; Pre-Join SQL</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-proof" aria-label="Zero-upload verification notice">
+        <div class="proof-card">
+          <span class="proof-label">Air-Gapped Relational Engine</span>
+          <p>Never upload confidential customer orders or payment exports to online SQL sandboxes. This studio enforces <code>CSP: default-src 'none'</code> — confirm <strong>0 B sent</strong> in DevTools Network before dropping production CSV/TSV/JSONL files.</p>
+        </div>
+      </aside>
+    </header>
+
+    <section class="input-deck" id="input-deck" aria-labelledby="deck-title">
+      <div class="deck-head">
+        <div class="deck-title-group">
+          <p class="eyebrow">Dual Table Cartography Deck</p>
+          <h2 id="deck-title">Drop or Paste Two Tables (.csv, .tsv, .jsonl) &amp; Select Join Keys</h2>
+        </div>
+        <div class="deck-actions">
+          <button class="btn btn-quiet" id="load-sample" type="button">Load Defective Sample ↺</button>
+          <button class="btn btn-quiet" id="download-fixture" type="button">Download Raw CSV Pair Fixture ↓</button>
+          <button class="btn btn-quiet" id="clear-btn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="preset-bar" role="toolbar" aria-label="Scenario presets"></div>
+
+      <div class="join-controls" aria-label="Join key and type configuration">
+        <div class="control-group">
+          <label for="left-key-select" class="control-label">Left Join Key</label>
+          <select id="left-key-select" class="control-select" aria-label="Left table join key column"></select>
+        </div>
+        <div class="control-group">
+          <label for="join-type-select" class="control-label">SQL Join Type</label>
+          <select id="join-type-select" class="control-select" aria-label="SQL join type">
+            <option value="LEFT">LEFT JOIN</option>
+            <option value="INNER">INNER JOIN</option>
+            <option value="RIGHT">RIGHT JOIN</option>
+            <option value="FULL">FULL OUTER JOIN</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="right-key-select" class="control-label">Right Join Key</label>
+          <select id="right-key-select" class="control-select" aria-label="Right table join key column"></select>
+        </div>
+        <div class="control-group control-action">
+          <button class="btn btn-primary" id="run-btn" type="button">
+            <span>Analyze Join</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <span class="run-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> · drop 1 file per side or 2 files together</span>
+        </div>
+      </div>
+
+      <div class="dual-table-grid">
+        <div class="table-pane" id="left-dropzone">
+          <div class="pane-head">
+            <div class="pane-title-row">
+              <span class="side-badge side-left">LEFT TABLE</span>
+              <span class="file-pill" id="left-name-pill">orders.csv</span>
+            </div>
+            <div class="pane-meta-row">
+              <span class="meta-pill" id="left-meta-pill">CSV · 0 rows</span>
+              <button class="btn-mini" id="left-upload-btn" type="button">Import Left ↑</button>
+              <input id="left-file-input" class="hidden-file-input" type="file" accept=".csv,.tsv,.jsonl,.ndjson,.json,.txt">
+            </div>
+          </div>
+          <label for="left-input" class="sr-only">Left table CSV, TSV, or JSONL payload</label>
+          <textarea id="left-input" class="table-textarea" rows="13" spellcheck="false" placeholder="Drop orders.csv / events.jsonl here or paste rows..."></textarea>
+        </div>
+
+        <div class="table-pane" id="right-dropzone">
+          <div class="pane-head">
+            <div class="pane-title-row">
+              <span class="side-badge side-right">RIGHT TABLE</span>
+              <span class="file-pill" id="right-name-pill">payments.csv</span>
+            </div>
+            <div class="pane-meta-row">
+              <span class="meta-pill" id="right-meta-pill">CSV · 0 rows</span>
+              <button class="btn-mini" id="right-upload-btn" type="button">Import Right ↑</button>
+              <input id="right-file-input" class="hidden-file-input" type="file" accept=".csv,.tsv,.jsonl,.ndjson,.json,.txt">
+            </div>
+          </div>
+          <label for="right-input" class="sr-only">Right table CSV, TSV, or JSONL payload</label>
+          <textarea id="right-input" class="table-textarea" rows="13" spellcheck="false" placeholder="Drop payments.csv / accounts.tsv here or paste rows..."></textarea>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status" role="status" aria-live="polite">Ready to analyze join cardinality locally.</div>
+    </section>
+
+    <section class="result-stage" id="result-stage" aria-label="Join cardinality analysis output"></section>
+  </main>
+
+  <footer class="footer">
+    <span>T153 · Join &amp; Cardinality Debugger (v3.5.0)</span>
+    <span>Absorbs T516, T525, T530, T531 · CSP default-src 'none' · zero dependencies</span>
+    <a href="https://navigatorslab.com/Join-Cardinality-Debugger">500 Command Board</a>
+  </footer>
+
+  <noscript>T153 runs deterministically in your local browser with JavaScript enabled and zero network requests.</noscript>
+  <script src="./logic.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
